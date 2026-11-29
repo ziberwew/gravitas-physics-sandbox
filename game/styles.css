@@ -1,0 +1,77 @@
+/* GRAVITAS — Physics Sandbox Studio: workshop blueprint theme */
+:root {
+  --ink: #1d2733;
+  --panel: #f4efe4;
+  --panel-edge: #d8cfb8;
+  --accent: #e07b2a;
+  --accent-dark: #b85c14;
+  --blue: #2a6f97;
+  --good: #2e933c;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #22303e;
+  color: var(--ink);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+#topbar {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  background: linear-gradient(180deg, #2e4256, #243447);
+  color: #f5f1e6; padding: 8px 14px;
+  border-bottom: 3px solid var(--accent);
+}
+.brand { font-weight: 800; font-size: 20px; letter-spacing: 1px; }
+.brand .logo { color: var(--accent); }
+.brand .tag { font-weight: 400; font-size: 12px; opacity: .75; letter-spacing: .4px; }
+button {
+  font: inherit; font-size: 13px; cursor: pointer;
+  background: var(--panel); color: var(--ink);
+  border: 1px solid var(--panel-edge); border-radius: 8px;
+  padding: 5px 9px; transition: transform .05s, background .15s;
+}
+button:hover { background: #fff8ea; }
+button:active { transform: scale(.96); }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent-dark); }
+.scenes button, .sim-controls button { background: #3b546d; color: #f5f1e6; border-color: #54718c; }
+.scenes button:hover, .sim-controls button:hover { background: #47637d; }
+.sim-controls { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.ctl { font-size: 12px; display: flex; align-items: center; gap: 5px; }
+.ctl input[type="range"] { width: 84px; accent-color: var(--accent); }
+main { flex: 1; display: flex; min-height: 0; }
+#toolbar {
+  width: 148px; background: var(--panel); padding: 10px;
+  border-right: 2px solid var(--panel-edge); overflow-y: auto;
+}
+#toolbar h3, #sidepanel h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin: 10px 0 6px; color: #6d6249; }
+#toolbar .tool-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 8px; }
+#toolbar button { text-align: left; }
+#stage { flex: 1; position: relative; background: #87a8c0; min-width: 0; }
+#world { width: 100%; height: 100%; display: block; touch-action: none; }
+#hint {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+  background: rgba(20, 30, 40, .78); color: #f5f1e6; font-size: 13px;
+  padding: 7px 14px; border-radius: 999px; pointer-events: none; white-space: nowrap;
+}
+#banner {
+  position: absolute; left: 50%; top: 16%; transform: translateX(-50%) scale(1);
+  background: rgba(24, 36, 48, .92); color: #ffd97a; font-size: 30px; font-weight: 800;
+  padding: 16px 30px; border-radius: 14px; border: 2px solid var(--accent);
+  text-align: center; pointer-events: none; transition: opacity .3s, transform .3s;
+  box-shadow: 0 12px 40px rgba(0,0,0,.45); z-index: 5;
+}
+#banner small { display: block; font-size: 15px; color: #f5f1e6; font-weight: 500; margin-top: 6px; }
+#banner.hidden { opacity: 0; transform: translateX(-50%) scale(.8); }
+#sidepanel {
+  width: 218px; background: var(--panel); padding: 10px 12px;
+  border-left: 2px solid var(--panel-edge); overflow-y: auto; font-size: 13px;
+}
+.challenge { display: block; width: 100%; text-align: left; margin-bottom: 7px; line-height: 1.35; }
+.challenge small { color: #6d6249; }
+.challenge.active { background: #ffe3ba; border-color: var(--accent); }
+#stats { list-style: none; margin: 0; padding: 0; }
+#stats li { padding: 3px 0; border-bottom: 1px dashed var(--panel-edge); }
+.keys { list-style: none; margin: 0; padding: 0; line-height: 1.7; }
+.about { color: #6d6249; line-height: 1.5; }

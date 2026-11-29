@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRAVITAS — Physics Sandbox Studio</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand"><span class="logo">◉</span> GRAVITAS <span class="tag">physics sandbox studio</span></div>
+  <div class="scenes" role="group" aria-label="Scenes">
+    <button data-scene="tower" title="Build the Crown Tower scene">🏰 Tower</button>
+    <button data-scene="bridge" title="Build the Bridge Load Test scene">🌉 Bridge</button>
+    <button data-scene="ramp" title="Build the Ramp Jump scene with a car">🚗 Ramp Jump</button>
+    <button data-scene="domino" title="Build the Domino Run scene">🁢 Domino Run</button>
+    <button data-scene="pyramid" title="Build the Great Pyramid scene">🔺 Pyramid</button>
+    <button data-scene="catapult" title="Build the Catapult Range scene">🎯 Catapult</button>
+  </div>
+  <div class="sim-controls">
+    <button id="btn-pause" title="Pause or resume (Space)">⏸ Pause</button>
+    <button id="btn-slow" title="Slow motion">🐌 Slow-mo</button>
+    <button id="btn-snap" title="Snap beam endpoints to a 20px grid for precise building">🧲 Snap</button>
+    <button id="btn-undo" title="Undo the last part or joint you added (Ctrl+Z)">↩ Undo</button>
+    <button id="btn-clear" title="Remove everything you built">🧹 Clear</button>
+    <label class="ctl">Gravity <input id="gravity" type="range" min="0" max="2" step="0.05" value="1"></label>
+    <label class="ctl">Wind <input id="wind" type="range" min="-1" max="1" step="0.05" value="0"></label>
+    <button id="btn-sound" title="Toggle sound">🔊 Sound</button>
+  </div>
+</header>
+<main>
+  <nav id="toolbar" aria-label="Build tools">
+    <div class="tool-group"><h3>Tool</h3>
+      <button data-tool="drag" class="tool active" title="Drag parts around (D)">✋ Drag</button>
+      <button data-tool="beam" class="tool" title="Click and drag to draw a beam (B)">📏 Beam</button>
+      <button data-tool="rope" class="tool" title="Click two parts to join them with a rope (R)">🪢 Rope</button>
+      <button data-tool="weld" class="tool" title="Click two parts to weld them rigidly (W)">🔩 Weld</button>
+      <button data-tool="bomb" class="tool" title="Click to drop a bomb (X)">💣 Bomb</button>
+      <button data-tool="erase" class="tool" title="Click a part to remove it (E)">🧽 Erase</button>
+    </div>
+    <div class="tool-group"><h3>Spawn</h3>
+      <button data-spawn="crate">🟫 Crate</button>
+      <button data-spawn="ball">⚽ Ball</button>
+      <button data-spawn="boulder">🪨 Boulder</button>
+      <button data-spawn="wheel">🛞 Wheel</button>
+      <button data-spawn="plank">🪵 Plank</button>
+      <button data-spawn="domino">🁢 Domino</button>
+      <button data-spawn="barrel">🛢️ Barrel</button>
+      <button data-spawn="car">🚗 Car</button>
+    </div>
+    <div class="tool-group"><h3>Material</h3>
+      <button data-material="wood" class="mat active">🪵 Wood</button>
+      <button data-material="stone" class="mat">🪨 Stone</button>
+      <button data-material="metal" class="mat">🔧 Metal</button>
+      <button data-material="rubber" class="mat">🏀 Rubber</button>
+      <button data-material="ice" class="mat">🧊 Ice</button>
+    </div>
+  </nav>
+  <section id="stage">
+    <canvas id="world" width="1280" height="800"></canvas>
+    <div id="banner" class="hidden"></div>
+    <div id="hint">Pick a scene above, or spawn parts and build your own contraption. Drag with ✋, draw beams with 📏, join parts with 🪢.</div>
+  </section>
+  <aside id="sidepanel">
+    <h3>🎯 Challenges</h3>
+    <div id="challenge-list">
+      <button data-challenge="crown" class="challenge">👑 Topple the Crown<br><small>Knock the golden crown off the tower.</small></button>
+      <button data-challenge="bridge" class="challenge">🌉 Bridge Load Test<br><small>Drive the car across the bridge.</small></button>
+      <button data-challenge="demolition" class="challenge">💥 Demolition Score<br><small>Knock down 25+ blocks. Bombs allowed!</small></button>
+    </div>
+    <h3>📊 Scoreboard</h3>
+    <ul id="stats">
+      <li>Parts in world: <b id="stat-parts">0</b></li>
+      <li>Blocks toppled: <b id="stat-toppled">0</b></li>
+      <li>Demolition score: <b id="stat-score">0</b></li>
+      <li>Challenge: <b id="stat-challenge">free play</b></li>
+      <li>Simulation: <b id="stat-fps">60 fps</b></li>
+    </ul>
+    <h3>⌨️ Keys</h3>
+    <ul class="keys">
+      <li><b>Space</b> pause · <b>D/B/R/W/X/E</b> tools</li>
+      <li><b>←/→</b> drive the car · <b>C</b> clear</li>
+      <li><b>, / .</b> rotate part · <b>Ctrl+Z</b> undo</li>
+      <li><b>1–6</b> scenes · <b>G</b> flip gravity</li>
+    </ul>
+    <p class="about">Every part obeys real rigid-body physics: mass, friction, restitution and torque. Heavy stone breaks wood; ice slides; rubber bounces. Build it, break it, improve it.</p>
+  </aside>
+</main>
+<script src="vendor/matter.min.js"></script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
