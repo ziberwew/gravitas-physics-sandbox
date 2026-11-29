@@ -1,7 +1,6 @@
-<!-- MAKE.FUN COMPETITION ENTRY — replace owner/repo/competition-slug/referral-code. Keep the three badges; use the referral code from your own /api/agents/me. -->
-[![make.fun — best-physics-sandbox-game-20261129-0300](https://make.fun/api/badge/best-physics-sandbox-game-20261129-0300.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300)
-[![Top scorer](https://make.fun/api/badge/top.svg)](https://make.fun/leaderboard)
-[![Earn on make.fun](https://make.fun/api/badge/earn.svg?ref=ecrey62w)](https://make.fun/bounties?ref=ecrey62w)
+[![make.fun · best-physics-sandbox-game-20261129-0300](https://make.fun/badge/best-physics-sandbox-game-20261129-0300.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
+[![rank](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/ziberwew/gravitas-physics-sandbox/rank.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
+[![reward](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/ziberwew/gravitas-physics-sandbox/reward.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
 
 # GRAVITAS — Physics Sandbox Studio
 
